@@ -9,6 +9,17 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+
+    public function companyMiddle()
+    {
+        return $this->belongsTo(App\Models\CompanyMiddle::class);
+    }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(App\Models\Permission::class);
+    }
+
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
